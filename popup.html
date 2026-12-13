@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LyricWave</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">♪</span> LyricWave</div>
+    <label class="switch" title="Show / hide lyrics (Alt+Shift+L)">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section id="statusBox" class="status">
+    <div id="statusDot" class="dot"></div>
+    <div class="status-text">
+      <div id="statusMain">Checking…</div>
+      <div id="statusSub"></div>
+    </div>
+  </section>
+
+  <section class="row">
+    <label for="mode">Show lyrics</label>
+    <select id="mode">
+      <option value="screen">All over the screen</option>
+      <option value="player">Only on the video</option>
+    </select>
+  </section>
+
+  <section class="row">
+    <label for="style">Style</label>
+    <select id="style">
+      <option value="auto">Auto (matches video)</option>
+      <option value="neon">Neon</option>
+      <option value="pop">Pop</option>
+      <option value="dreamy">Dreamy</option>
+      <option value="cinematic">Cinematic</option>
+    </select>
+  </section>
+
+  <section class="row">
+    <label for="colorMode">Text color</label>
+    <select id="colorMode">
+      <option value="auto">Auto (matches video)</option>
+      <option value="custom">Custom</option>
+    </select>
+    <input type="color" id="color" value="#ffffff" title="Pick a color">
+  </section>
+  <section class="row swatches" id="swatches" aria-label="Quick colors"></section>
+
+  <section class="row">
+    <label for="size">Text size</label>
+    <input type="range" id="size" min="0.6" max="1.8" step="0.1">
+    <span id="sizeVal">1.0×</span>
+  </section>
+
+  <section class="row sync">
+    <label>Timing</label>
+    <div class="sync-btns">
+      <button id="earlier" title="Lyrics appear earlier">−0.5s</button>
+      <span id="offsetVal">0.0s</span>
+      <button id="later" title="Lyrics appear later">+0.5s</button>
+      <button id="resetOffset" class="ghost" title="Reset">reset</button>
+    </div>
+  </section>
+
+  <section class="search">
+    <label for="query">Wrong or missing lyrics? Search manually</label>
+    <div class="search-row">
+      <input type="text" id="query" placeholder="Artist - Song title">
+      <button id="searchBtn">Go</button>
+    </div>
+  </section>
+
+  <footer>Lyrics from <b>LRCLIB</b> · works on youtube.com only</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

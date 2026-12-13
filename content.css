@@ -1,0 +1,209 @@
+/* LyricWave overlay styles. Everything is namespaced with lw- to avoid clashing with YouTube. */
+
+.lw-root {
+  --lw-h: 240;
+  --lw-h2: 320;
+  --lw-dur: 0.7s;
+  --lw-fs: 48px;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style;
+  transition: opacity 0.4s ease;
+  opacity: 1;
+}
+.lw-root.lw-in-player {
+  position: absolute;
+  z-index: 60; /* above the video, below YouTube's own menus */
+}
+.lw-root.lw-hidden { opacity: 0; }
+
+.lw-stage { position: absolute; inset: 0; }
+
+/* ---------- a lyric line ---------- */
+.lw-line {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--lw-rot, 0deg));
+  max-width: 70%;
+  width: max-content;
+  text-align: center;
+  font-size: var(--lw-fs);
+  line-height: 1.18;
+  white-space: normal;
+  overflow-wrap: break-word;
+  user-select: none;
+  will-change: transform, opacity, filter;
+}
+.lw-w {
+  display: inline-block;
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+  animation-duration: calc(var(--lw-dur) * 1.1);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1.2);
+  animation-delay: calc(var(--i) * var(--lw-dur) * 0.09);
+}
+.lw-w.lw-lit { opacity: 1; }
+
+/* leaving */
+.lw-line.lw-out {
+  animation: lw-out 1.4s ease forwards !important;
+}
+@keyframes lw-out {
+  from { opacity: 1; filter: blur(0); }
+  to { opacity: 0; filter: blur(8px); transform: translate(-50%, -80%) rotate(var(--lw-rot, 0deg)) scale(0.92); }
+}
+
+/* visual beat from the video */
+.lw-line.lw-pulse:not(.lw-out) { animation: lw-pulse 0.38s ease-out; }
+@keyframes lw-pulse {
+  0% { transform: translate(-50%, -50%) rotate(var(--lw-rot, 0deg)) scale(1); }
+  35% { transform: translate(-50%, -50%) rotate(var(--lw-rot, 0deg)) scale(1.07); }
+  100% { transform: translate(-50%, -50%) rotate(var(--lw-rot, 0deg)) scale(1); }
+}
+
+/* ---------- NEON: dark & colorful videos ---------- */
+.lw-style-neon {
+  font-family: "Segoe UI", "SF Pro Display", system-ui, -apple-system, Roboto, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.lw-style-neon .lw-w {
+  color: hsl(var(--lw-h) 70% 88% / 0.55);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  animation-name: lw-flicker;
+}
+.lw-style-neon .lw-w.lw-lit {
+  color: hsl(var(--lw-h) 100% 92%);
+  text-shadow:
+    0 0 4px hsl(var(--lw-h) 100% 70%),
+    0 0 14px hsl(var(--lw-h) 100% 58%),
+    0 0 32px hsl(var(--lw-h2) 100% 55%),
+    0 2px 4px rgba(0, 0, 0, 0.9);
+}
+@keyframes lw-flicker {
+  0% { opacity: 0; filter: brightness(3); }
+  30% { opacity: 1; }
+  45% { opacity: 0.3; }
+  60% { opacity: 1; }
+  100% { opacity: 1; filter: brightness(1); }
+}
+
+/* ---------- POP: bright, colorful or fast videos ---------- */
+.lw-style-pop {
+  font-family: "Arial Black", "Segoe UI Black", Impact, "Helvetica Neue", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.lw-style-pop .lw-w {
+  color: rgba(255, 255, 255, 0.6);
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 6px 18px rgba(0, 0, 0, 0.5);
+  animation-name: lw-burst;
+}
+.lw-style-pop .lw-w.lw-lit {
+  color: hsl(var(--lw-h) 95% 62%);
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.7);
+  text-shadow: 3px 3px 0 hsl(var(--lw-h2) 90% 55%), 0 6px 20px rgba(0, 0, 0, 0.55);
+  transform: translateY(-3px) scale(1.06);
+}
+@keyframes lw-burst {
+  0% { opacity: 0; transform: scale(0.2) rotate(-12deg); }
+  60% { opacity: 1; transform: scale(1.18) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* ---------- DREAMY: bright, soft, pastel videos ---------- */
+.lw-style-dreamy {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+.lw-style-dreamy .lw-w {
+  color: hsl(var(--lw-h) 50% 96% / 0.6);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.5);
+  animation-name: lw-float;
+  animation-duration: calc(var(--lw-dur) * 1.8);
+  animation-timing-function: ease-out;
+}
+.lw-style-dreamy .lw-w.lw-lit {
+  color: hsl(var(--lw-h) 100% 97%);
+  text-shadow: 0 0 18px hsl(var(--lw-h) 90% 75%), 0 0 38px hsl(var(--lw-h2) 80% 70% / 0.8), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+@keyframes lw-float {
+  0% { opacity: 0; filter: blur(14px); transform: translateY(24px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+/* ---------- CINEMATIC: dark, muted, moody videos ---------- */
+.lw-style-cinematic {
+  font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", Georgia, serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: calc(var(--lw-fs) * 0.78);
+}
+.lw-style-cinematic .lw-w {
+  color: hsl(var(--lw-h) 20% 90% / 0.45);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  animation-name: lw-cine;
+  animation-duration: calc(var(--lw-dur) * 2);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lw-style-cinematic .lw-w.lw-lit {
+  color: hsl(var(--lw-h) 35% 96%);
+  text-shadow: 0 0 22px hsl(var(--lw-h) 70% 60% / 0.7), 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+@keyframes lw-cine {
+  0% { opacity: 0; letter-spacing: 0.6em; filter: blur(6px); }
+  100% { opacity: 1; letter-spacing: 0.16em; filter: blur(0); }
+}
+
+/* ---------- song badge ---------- */
+.lw-badge {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  transform: translate(-50%, -12px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font: 600 14px/1.2 "Segoe UI", system-ui, Roboto, sans-serif;
+  color: #fff;
+  background: hsl(var(--lw-h) 60% 18% / 0.72);
+  border: 1px solid hsl(var(--lw-h) 80% 70% / 0.45);
+  box-shadow: 0 0 24px hsl(var(--lw-h) 90% 55% / 0.35);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  white-space: nowrap;
+  max-width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lw-badge.lw-badge-on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lw-w, .lw-line { animation-duration: 0.01s !important; }
+}
+
+/* ---------- custom text color (set in the popup) ---------- */
+.lw-custom .lw-w {
+  color: color-mix(in srgb, var(--lw-color) 60%, transparent) !important;
+  -webkit-text-stroke-color: rgba(0, 0, 0, 0.55);
+}
+.lw-custom .lw-w.lw-lit {
+  color: var(--lw-color) !important;
+}
+.lw-custom .lw-style-neon .lw-w.lw-lit,
+.lw-custom .lw-style-dreamy .lw-w.lw-lit,
+.lw-custom .lw-style-cinematic .lw-w.lw-lit {
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--lw-color) 80%, transparent),
+    0 0 22px color-mix(in srgb, var(--lw-color) 60%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.9) !important;
+}
+.lw-custom .lw-style-pop .lw-w.lw-lit {
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.75), 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+}
